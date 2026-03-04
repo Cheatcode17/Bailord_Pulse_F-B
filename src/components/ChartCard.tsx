@@ -1,20 +1,21 @@
-import { Card } from './ui/card';
-import { ReactNode } from 'react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
 interface ChartCardProps {
   title: string;
-  chart: ReactNode;
   description?: string;
+  children: React.ReactNode;
 }
 
-export default function ChartCard({ title, chart, description }: ChartCardProps) {
+const ChartCard = ({ title, description, children }: ChartCardProps) => {
   return (
-    <Card className="p-6">
-      <h3 className="text-lg font-semibold mb-4">{title}</h3>
-      <div className="w-full">{chart}</div>
-      {description && (
-        <p className="mt-4 text-sm text-muted-foreground">{description}</p>
-      )}
+    <Card className="card-shadow">
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+        {description && <CardDescription>{description}</CardDescription>}
+      </CardHeader>
+      <CardContent>{children}</CardContent>
     </Card>
   );
-}
+};
+
+export default ChartCard;
